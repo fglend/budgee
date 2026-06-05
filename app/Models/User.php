@@ -7,6 +7,8 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -28,5 +30,55 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    public function budgetProfile(): HasOne
+    {
+        return $this->hasOne(BudgetProfile::class);
+    }
+
+    public function allocationTemplates(): HasMany
+    {
+        return $this->hasMany(AllocationTemplate::class);
+    }
+
+    public function budgetPeriods(): HasMany
+    {
+        return $this->hasMany(BudgetPeriod::class);
+    }
+
+    public function budgetCategories(): HasMany
+    {
+        return $this->hasMany(BudgetCategory::class);
+    }
+
+    public function financialAccounts(): HasMany
+    {
+        return $this->hasMany(FinancialAccount::class);
+    }
+
+    public function vaults(): HasMany
+    {
+        return $this->hasMany(Vault::class);
+    }
+
+    public function transactions(): HasMany
+    {
+        return $this->hasMany(Transaction::class);
+    }
+
+    public function rolloverRules(): HasMany
+    {
+        return $this->hasMany(RolloverRule::class);
+    }
+
+    public function premiumEntitlements(): HasMany
+    {
+        return $this->hasMany(PremiumEntitlement::class);
+    }
+
+    public function exportJobs(): HasMany
+    {
+        return $this->hasMany(ExportJob::class);
     }
 }
